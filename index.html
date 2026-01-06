@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Superhero Mom ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --secondary-pink: #ffc3a0;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        #slides-container {
+            width: 80%;
+            max-width: 600px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .emoji {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .message {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .next-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+            background: #ff5252;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .final-slide {
+            font-size: 2.5rem !important;
+            font-weight: bold;
+            color: #d63031;
+        }
+    </style>
+</head>
+<body>
+
+<div id="slides-container">
+    <div class="slide active">
+        <span class="emoji">🕯️</span>
+        <p class="message">Thank you for being my rock, guiding light and biggest cheerleader, Mom.</p>
+        <button class="next-btn" onclick="nextSlide()">Next ❤️</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">🌱</span>
+        <p class="message">Your love and support have shaped me into who I am today. Thank you.</p>
+        <button class="next-btn" onclick="nextSlide()">Next ✨</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">🙏</span>
+        <p class="message">I am grateful for your endless sacrifices and unwavering love. Thank you, Mom.</p>
+        <button class="next-btn" onclick="nextSlide()">Next 🌸</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">👂</span>
+        <p class="message">Thank you for always being there to listen, comfort and encourage me.</p>
+        <button class="next-btn" onclick="nextSlide()">Next 🌈</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">💪</span>
+        <p class="message">Your strength and resilience inspire me every day. Thank you, Mom.</p>
+        <button class="next-btn" onclick="nextSlide()">Next ☀️</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">🏗️</span>
+        <p class="message">Mom, your love has shaped me in lasting ways. Thank you for always supporting me.</p>
+        <button class="next-btn" onclick="nextSlide()">Next 🏠</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">💖</span>
+        <p class="message">Thank you for being my heart’s first home. I love you, Mom.</p>
+        <button class="next-btn" onclick="nextSlide()">Next 🤗</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">🫂</span>
+        <p class="message">Mom, your hugs always make everything better. Thank you for your warmth and kindness.</p>
+        <button class="next-btn" onclick="nextSlide()">Next 🌟</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">🎯</span>
+        <p class="message">Thank you for always believing in me, even when I didn’t believe in myself.</p>
+        <button class="next-btn" onclick="nextSlide()">Next 🦸‍♀️</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">🛡️</span>
+        <p class="message">Your strength and love have guided me. Thanks for being my superhero, Mom.</p>
+        <button class="next-btn" onclick="nextSlide()">One more thing...</button>
+    </div>
+
+    <div class="slide">
+        <span class="emoji">💌</span>
+        <p class="message final-slide">I love u mom</p>
+        <button class="next-btn" onclick="restart()">See again 🔄</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function nextSlide() {
+        slides[currentSlide].classList.remove('active');
+        currentSlide++;
+        if (currentSlide < slides.length) {
+            slides[currentSlide].classList.add('active');
+        }
+    }
+
+    function restart() {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = 0;
+        slides[currentSlide].classList.add('active');
+    }
+</script>
+
+</body>
+</html>
